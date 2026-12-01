@@ -22,7 +22,8 @@ const items = (await getCollection('schedule')).sort((a, b) => a.data.order - b.
       Add to Calendar
     </button>
   </div>
-  <p class="text-gray-500 dark:text-gray-400 mb-2">Saturday, 12 Dec 2026 &middot; Paris, France</p>
+  <p class="text-gray-500 dark:text-gray-400 mb-2">Saturday, 12 Dec 2026 &middot; Palais des Congrès, Paris, France</p>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Workshop room: Room 251 &middot; Poster boards: 211&ndash;250</p>
   <p class="text-xs text-gray-400 dark:text-gray-500 mb-2">All times below are Paris time (CET).</p>
   <p class="text-sm text-amber-600 dark:text-amber-400 mb-6">This is a preliminary programme — the speaker slot order is still provisional and subject to change.</p>
 
@@ -37,8 +38,8 @@ const items = (await getCollection('schedule')).sort((a, b) => a.data.order - b.
     <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
       {[
         { label: 'Invited Talks',     detail: '5 × 40 min + 5 min Q&A' },
-        { label: 'Contributed Talks', detail: '5 × 10 min presentations' },
-        { label: 'Poster Sessions',   detail: '2 × 60 min' },
+        { label: 'Contributed Talks', detail: '5 × 15 min presentations' },
+        { label: 'Poster Sessions',   detail: '2 × 90 min' },
       ].map(({ label, detail }) => (
         <tr>
           <td class="py-2 pr-8 font-medium text-gray-900 dark:text-gray-100">{label}</td>
