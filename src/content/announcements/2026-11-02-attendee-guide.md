@@ -10,7 +10,10 @@ The Foundations of LLM Post-Training in Changing Environments (FLLMPT) workshop 
 | Item | Detail |
 | --- | --- |
 | Date | 12 December 2026 |
-| Location | NeurIPS 2026, Paris site |
+| Location | NeurIPS 2026, Paris site (Palais des Congrès) |
+| Workshop room | Room 251 |
+| Hall for poster session | Paris |
+| Poster board numbers | 211–250 |
 | Workshop contact | [contact@fllmpt-work.shop](mailto:contact@fllmpt-work.shop) |
 | Registration, visas and venue | [neurips.cc](https://neurips.cc) |
 

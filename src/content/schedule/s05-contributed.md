@@ -1,6 +1,6 @@
 ---
-time: "11:30 – 12:30"
-title: "Contributed Talks I (4 × 15 min)"
+time: ""
+title: "Contributed Talks I"
 type: "session"
 order: 5
 ---
