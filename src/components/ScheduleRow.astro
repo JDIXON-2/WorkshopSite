@@ -6,9 +6,11 @@ interface Props {
   title: string;
   type: SessionType;
   speaker?: string;
+  href?: string;
+  linkLabel?: string;
 }
 
-const { time, title, type, speaker } = Astro.props;
+const { time, title, type, speaker, href, linkLabel } = Astro.props;
 
 const borderColor: Record<SessionType, string> = {
   talk:    'border-indigo-500 dark:border-indigo-400',
@@ -40,6 +42,9 @@ const badge: Record<SessionType, string> = {
     </div>
     {speaker && (
       <p class="text-sm italic text-gray-500 dark:text-gray-400 mt-0.5">{speaker}</p>
+    )}
+    {href && (
+      <a href={href} class="inline-block text-sm text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2 decoration-1 mt-0.5">{linkLabel ?? 'Details'} &rarr;</a>
     )}
   </div>
 </div>

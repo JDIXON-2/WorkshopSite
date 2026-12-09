@@ -4,6 +4,13 @@ import Layout from '../layouts/Layout.astro';
 import ScheduleRow from '../components/ScheduleRow.astro';
 
 const items = (await getCollection('schedule')).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Link each poster slot to its poster list on the Papers page (#poster-session-1, -2, ...).
+const posterItems = items.filter(i => i.data.type === 'poster');
+const posterHref = (id: string) => {
+  const n = posterItems.findIndex(i => i.id === id) + 1;
+  return n > 0 ? `${base}/papers/#poster-session-${n}` : undefined;
+};
 ---
 
 <Layout title="Program">
@@ -56,6 +63,8 @@ const items = (await getCollection('schedule')).sort((a, b) => a.data.order - b.
         title={item.data.title}
         type={item.data.type}
         speaker={item.data.speaker}
+        href={posterHref(item.id)}
+        linkLabel="View posters in this session"
       />
     ))}
   </div>

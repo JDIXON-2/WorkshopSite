@@ -2,9 +2,21 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PaperCard from '../components/PaperCard.astro';
+import { posters } from '../data/posters';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const papers = (await getCollection('papers')).sort((a, b) => a.data.order - b.data.order);
+
+// Poster session times come from the programme so the two pages stay in sync.
+const posterSlots = (await getCollection('schedule'))
+  .filter(s => s.data.type === 'poster')
+  .sort((a, b) => a.data.order - b.data.order);
+const posterSessions = [1, 2].map(n => ({
+  n,
+  label: n === 1 ? 'Poster Session I' : 'Poster Session II',
+  time: posterSlots[n - 1]?.data.time,
+  items: posters.filter(p => p.session === n),
+}));
 ---
 
 <Layout title="Accepted Papers">
@@ -31,6 +43,28 @@ const papers = (await getCollection('papers')).sort((a, b) => a.data.order - b.d
     </p>
   </div>
 
+  <!-- Posters -->
+  <section id="posters" class="mb-12">
+    <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">Posters</h2>
+    <p class="text-gray-500 dark:text-gray-400 mb-6">
+      {posters.length} posters will be presented in person across two poster sessions. See the
+      <a href={`${base}/program/`} class="text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2 decoration-1">Programme</a>
+      for the full timetable.
+    </p>
+    {posterSessions.map(s => (
+      <div id={`poster-session-${s.n}`} class="mb-8 scroll-mt-20">
+        <h3 class="flex flex-wrap items-baseline gap-x-3 text-lg font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2 mb-2">
+          {s.label}
+          {s.time && <span class="text-xs font-mono font-normal text-gray-500 dark:text-gray-400">{s.time}</span>}
+          <span class="text-xs font-normal text-gray-400 dark:text-gray-500">{s.items.length} posters</span>
+        </h3>
+        <div class="flex flex-col">
+          {s.items.map(p => <PaperCard title={p.title} authors={p.authors} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+
   {papers.length > 0 ? (
     <div class="flex flex-col gap-4">
       {papers.map(p => (
@@ -41,7 +75,7 @@ const papers = (await getCollection('papers')).sort((a, b) => a.data.order - b.d
         />
       ))}
     </div>
-  ) : (
+  ) : posters.length === 0 && (
     <div class="rounded-lg border border-dashed border-gray-300 dark:border-gray-700 py-12 px-6 text-center">
       <p class="text-gray-500 dark:text-gray-400">
         Submissions are now closed. Check back after the review process is complete. See the
