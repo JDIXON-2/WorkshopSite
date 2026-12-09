@@ -37,7 +37,7 @@ const items = (await getCollection('schedule')).sort((a, b) => a.data.order - b.
     </thead>
     <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
       {[
-        { label: 'Invited Talks',     detail: '5 × 40 min + 5 min Q&A' },
+        { label: 'Invited Talks',     detail: '5 × 40 min (including 5 min Q&A)' },
         { label: 'Contributed Talks', detail: '5 × 15 min presentations' },
         { label: 'Poster Sessions',   detail: '2 × 90 min' },
       ].map(({ label, detail }) => (

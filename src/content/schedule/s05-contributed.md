@@ -1,6 +1,6 @@
 ---
 time: ""
-title: "Contributed Talks I"
+title: "Contributed Talks"
 type: "session"
 order: 5
 ---

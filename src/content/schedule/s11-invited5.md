@@ -1,7 +1,7 @@
 ---
-time: "14:40 – 15:20"
+time: "17:35 – 18:15"
 title: "Invited Talk"
 type: "talk"
 speaker: "Gido M. van de Ven"
-order: 8
+order: 11
 ---

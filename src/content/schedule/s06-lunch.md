@@ -1,5 +1,5 @@
 ---
-time: "12:30 – 14:00"
+time: "12:45 – 14:00"
 title: "Lunch"
 type: "break"
 order: 6
