@@ -26,6 +26,31 @@
         "speaker": {
           "type": "string"
         },
+        "talks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "authors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "authors"
+            ],
+            "additionalProperties": false
+          }
+        },
         "order": {
           "type": "number"
         },

@@ -32,6 +32,7 @@ const schedule = defineCollection({
     title: z.string(),
     type: z.enum(['talk', 'break', 'session', 'poster', 'panel', 'talk', 'opening', 'closing']),
     speaker: z.string().optional(),
+    talks: z.array(z.object({ time: z.string().optional(), title: z.string(), authors: z.array(z.string()) })).optional(),
     order: z.number(),
   }),
 });
