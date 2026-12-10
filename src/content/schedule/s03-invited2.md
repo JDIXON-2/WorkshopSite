@@ -1,5 +1,5 @@
 ---
-time: "09:30 – 10:10"
+time: "09:20 – 10:00"
 title: "Invited Talk"
 type: "talk"
 speaker: "Giorgia Ramponi"
