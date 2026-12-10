@@ -7,7 +7,7 @@ The full list of posters is now on the [Papers page](/papers/#posters). Each pap
 
 | Session | Time | Posters |
 | --- | --- | --- |
-| [Poster Session I](/papers/#poster-session-1) | 10:00 – 11:30 | 20 |
+| [Poster Session I](/papers/#poster-session-1) | 10:10 – 11:40 | 20 |
 | [Poster Session II](/papers/#poster-session-2) | 16:00 – 17:30 | 20 |
 
 Both sessions take place in Hall Paris, on poster boards 211–250.

@@ -1,5 +1,5 @@
 ---
-time: "09:10 – 09:50"
+time: "08:45 – 09:30"
 title: "Keynote"
 type: "talk"
 speaker: "Mihaela van der Schaar"

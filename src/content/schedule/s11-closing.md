@@ -1,6 +1,6 @@
 ---
-time: "18:15 – 18:30"
+time: "17:30 – 17:45"
 title: "Closing Remarks"
 type: "closing"
-order: 12
+order: 11
 ---

@@ -1,5 +1,5 @@
 ---
-time: "09:00 – 09:10"
+time: "08:30 – 08:45"
 title: "Opening Remarks"
 type: "opening"
 order: 1
