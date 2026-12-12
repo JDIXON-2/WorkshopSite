@@ -7,7 +7,7 @@ interface Props {
   type: SessionType;
   speaker?: string;
   href?: string;
-  talks?: { time?: string; title: string; authors: string[] }[];
+  talks?: { time?: string; title: string; authors: string[]; note?: string }[];
   linkLabel?: string;
 }
 
@@ -53,6 +53,7 @@ const badge: Record<SessionType, string> = {
               {t.title}
             </p>
             <p class="text-xs italic text-gray-500 dark:text-gray-400 mt-0.5">{t.authors.join(', ')}</p>
+            {t.note && <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{t.note}</p>}
           </li>
         ))}
       </ol>
